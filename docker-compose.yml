@@ -25,7 +25,7 @@ services:
       SPARK_DRIVER_MEMORY: '3g'
       SPARK_EXECUTOR_MEMORY: '2g'
       SPARK_DRIVER_MAXRESULTSIZE: '2g'
-      PYSPARK_SUBMIT_ARGS: '--driver-memory 3g --executor-memory 2g --conf spark.driver.maxResultSize=2g --conf spark.sql.shuffle.partitions=8 pyspark-shell'
+      PYSPARK_SUBMIT_ARGS: '-c spark.driver.defaultJavaOptions="-DXlint=none -Dlog4j.logLevel=error -Dallow-access=java.nio.DirectByteBuffer" -c spark.ui.showConsoleProgress=False --jars /usr/local/spark/lib/spark-solr-4.0.2-shaded.jar,/usr/local/spark/lib/opensearch-spark-30_2.12-2.0.0.jar,/usr/local/spark/lib/spark-connector-1.3.4a.jar --driver-memory 3g --executor-memory 2g --conf spark.driver.maxResultSize=2g --conf spark.sql.shuffle.partitions=8 pyspark-shell'
     volumes:
       - type: bind
         source: "."
@@ -140,8 +140,8 @@ services:
         target: /qdrant/config/production.yaml
     # Cap Qdrant so Spark/Solr still have room on ~8Gi Docker Desktop VMs.
     # 3g leaves headroom for ~2M signals upsert spikes; steady-state is much lower.
-    mem_limit: 3g
-    memswap_limit: 3g
+    mem_limit: 6g
+    memswap_limit: 6g
     cpus: 2.0
     restart: unless-stopped
     environment:

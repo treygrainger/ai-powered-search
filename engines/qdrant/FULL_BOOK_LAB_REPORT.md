@@ -1,52 +1,83 @@
-# Full book lab verification (Qdrant 1.20)
+# Full book lab verification (Qdrant, nbclient)
 
-Server: `qdrant/qdrant:v1.20.0` + `qdrant-client==1.20.0` with BM25 full-text indexes.
+Each notebook ran in its own Jupyter kernel with the engine set to Qdrant (`engines/qdrant/run_labs_nbclient.py`). Executed copies are in `lab-runs/`.
 
-- Notebooks executed: **35**
-- PASS: **9**
-- FAIL: **26**
+- Notebooks: **42**
+- ok: **30**
+- error: **10**
+- timeout: **0**
+- kernel-died: **1**
+- invalid-engine-switched: **1**
 
-## PASS
-- `chapters/ch03/1.vectors-and-text-similarity.ipynb` (ok=22, skip=0, 0.0s)
-- `chapters/ch03/2.controlling-relevance.ipynb` (ok=4, skip=0, 0.2s)
-- `chapters/ch04/1.setting-up-the-retrotech-dataset.ipynb` (ok=7, skip=2, 183.3s)
-- `chapters/ch04/2.signals-boosting.ipynb` (ok=6, skip=0, 141.6s)
-- `chapters/ch06/2.related-keywords-from-signals.ipynb` (ok=18, skip=0, 238.0s)
-- `chapters/ch11/4.train-upload-search-ltr.ipynb` (ok=18, skip=1, 24.8s)
-- `chapters/ch12/1.ab-testing-to-active-learning.ipynb` (ok=37, skip=0, 224.3s)
-- `chapters/ch14/1.question-answering-visualizer.ipynb` (ok=10, skip=0, 15.7s)
-- `chapters/ch14/2.question-answering-data-preparation.ipynb` (ok=11, skip=0, 166.8s)
+## invalid-engine-switched
+- `chapters/ch14/4.question-answering-demo-application.ipynb` ran 13/13 cells, 103.8s
+  - first error, cell 6: `HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': 'data/question-answering/roberta-base-squad2-fine-tuned'. Use `repo_type` argument if needed.`
+  - +3 more
 
-## FAIL
-- `chapters/ch05/1.open-information-extraction.ipynb` (ok=5, err=6, 3.2s)
-- `chapters/ch05/2.index-datasets.ipynb` (ok=1, err=3, 49.7s)
-- `chapters/ch05/3.semantic-knowledge-graph.ipynb` (ok=6, err=10, 3.1s)
-- `chapters/ch06/1.skg-classification-disambiguation.ipynb` (ok=4, err=3, 5.7s)
-- `chapters/ch06/3.spell-correction.ipynb` (ok=11, err=2, 288.8s)
-- `chapters/ch06/bonus.phrase-detection.ipynb` (ok=10, err=3, 12.1s)
-- `chapters/ch06/bonus.related-terms-from-documents.ipynb` (ok=4, err=10, 0.2s)
-- `chapters/ch07/1.index-datasets.ipynb` (ok=3, err=3, 6.0s)
-- `chapters/ch07/2.semantic-search.ipynb` (ok=6, err=16, 2.3s)
-- `chapters/ch08/1.signals-boosting.ipynb` (ok=10, err=15, 1.2s)
-- `chapters/ch09/1.personalization.ipynb` (ok=8, err=8, 502.4s)
-- `chapters/ch09/2.embedding-based-personalization.ipynb` (ok=11, err=17, 105.2s)
-- `chapters/ch10/1.setup-the-movie-db.ipynb` (ok=2, err=1, 8.7s)
-- `chapters/ch10/2.judgments-and-logging.ipynb` (ok=4, err=6, 4.5s)
-- `chapters/ch10/3.pairwise-transform.ipynb` (ok=0, err=10, 7.4s)
-- `chapters/ch10/4.train-and-evaluate-the-model.ipynb` (ok=2, err=12, 5.1s)
-- `chapters/ch11/1.click-through-rate-judgments.ipynb` (ok=2, err=15, 0.0s)
-- `chapters/ch11/2.sdbn-judgments-to-overcome-position-bias.ipynb` (ok=3, err=8, 0.0s)
-- `chapters/ch11/3.SDBN-Confidence-Bias.ipynb` (ok=4, err=12, 0.4s)
-- `chapters/ch11/a.synthesize-search-sessions.ipynb` (ok=0, err=4, 0.0s)
-- `chapters/ch12/0.setup.ipynb` (ok=3, err=1, 0.1s)
-- `chapters/ch14/3.question-answering-fine-tuning.ipynb` (ok=8, err=5, 1.1s)
-- `chapters/ch14/4.question-answering-demo-application.ipynb` (ok=6, err=7, 0.4s)
-- `chapters/ch15/1.llm-exploration.ipynb` (ok=7, err=10, 0.0s)
-- `chapters/ch15/2.multimodal-and-hybrid-search.ipynb` (ok=8, err=12, 4.9s)
-- `chapters/ch15/a.generate-movie-embeddings.ipynb` (ok=4, err=1, 0.0s)
+## error
+- `chapters/ch05/1.open-information-extraction.ipynb` ran 11/11 cells, 1.6s
+  - first error, cell 0: `ModuleNotFoundError: No module named 'spacy_experimental'`
+  - +5 more
+- `chapters/ch05/3.semantic-knowledge-graph.ipynb` ran 17/17 cells, 57.5s
+  - first error, cell 0: `ConnectionError: HTTPConnectionPool(host='localhost', port=8983): Max retries exceeded with url: /solr/admin/collections?action=LIST&wt=json (Caused by NewConnectionError('<urll`
+  - +1 more
+- `chapters/ch06/1.skg-classification-disambiguation.ipynb` ran 7/7 cells, 47.1s
+  - first error, cell 0: `ConnectionError: HTTPConnectionPool(host='localhost', port=8983): Max retries exceeded with url: /solr/admin/collections?action=LIST&wt=json (Caused by NewConnectionError('<urll`
+  - +2 more
+- `chapters/ch06/bonus.phrase-detection.ipynb` ran 13/13 cells, 12.7s
+  - first error, cell 4: `AnalysisException: Column 'searches.type' does not exist. Did you mean one of the following? []; line 3 pos 33;
+'Aggregate ['keyword, 'user], ['lower('trim('searches.target)) AS k`
+  - +1 more
+- `chapters/ch06/bonus.related-terms-from-documents.ipynb` ran 15/15 cells, 15.4s
+  - first error, cell 0: `NameError: name 'get_spark_sessions' is not defined`
+  - +10 more
+- `chapters/ch09/1.personalization.ipynb` ran 16/16 cells, 1196.9s
+  - first error, cell 10: `ResponseHandlingException: timed out`
+  - +2 more
+- `chapters/ch11/a.synthesize-search-sessions.ipynb` ran 5/5 cells, 2.3s
+  - first error, cell 0: `ModuleNotFoundError: No module named 'ch11'`
+  - +4 more
+- `chapters/ch13/4.semantic-search.ipynb` ran 17/17 cells, 389.8s
+  - first error, cell 13: `ResponseHandlingException: [Errno 111] Connection refused`
+  - +2 more
+- `chapters/ch13/5.quantization.ipynb` ran 14/14 cells, 1542.0s
+  - first error, cell 12: `ConnectionRefusedError: [Errno 111] Connection refused`
+  - +1 more
+- `chapters/ch13/ch13-tokenizer-analysis.ipynb` ran 8/8 cells, 37.0s
+  - first error, cell 6: `AttributeError: 'list' object has no attribute 'tokens'`
+  - +1 more
 
-## Notes
-- Ch1–2 have no notebooks.
-- SKG/entity labs still require Solr alongside Qdrant.
-- Failures are often missing data downloads, Spark/Solr source connectors, transformers version skew, long training cells, or engine-specific syntax—not always Qdrant adapter bugs.
-- BM25 smoke (ch3 controlling relevance ranking) verified Best>Okay>Worst on 1.20.
+## kernel-died
+- `chapters/ch14/3.question-answering-fine-tuning.ipynb` ran 14/15 cells, 121.8s
+
+## ok
+- `chapters/ch03/1.vectors-and-text-similarity.ipynb` ran 22/22 cells, 1.7s
+- `chapters/ch03/2.controlling-relevance.ipynb` ran 4/4 cells, 1.7s
+- `chapters/ch04/1.setting-up-the-retrotech-dataset.ipynb` ran 9/9 cells, 151.7s
+- `chapters/ch04/2.signals-boosting.ipynb` ran 6/6 cells, 67.2s
+- `chapters/ch05/2.index-datasets.ipynb` ran 4/4 cells, 185.4s
+- `chapters/ch06/2.related-keywords-from-signals.ipynb` ran 18/18 cells, 90.3s
+- `chapters/ch06/3.spell-correction.ipynb` ran 13/13 cells, 109.5s
+- `chapters/ch07/1.index-datasets.ipynb` ran 6/6 cells, 54.8s
+- `chapters/ch07/2.semantic-search.ipynb` ran 29/29 cells, 92.7s
+- `chapters/ch08/1.signals-boosting.ipynb` ran 25/25 cells, 477.3s
+- `chapters/ch09/2.embedding-based-personalization.ipynb` ran 28/28 cells, 2313.9s
+- `chapters/ch10/1.setup-the-movie-db.ipynb` ran 3/3 cells, 124.1s
+- `chapters/ch10/2.judgments-and-logging.ipynb` ran 10/10 cells, 21.5s
+- `chapters/ch10/3.pairwise-transform.ipynb` ran 10/10 cells, 15.7s
+- `chapters/ch10/4.train-and-evaluate-the-model.ipynb` ran 14/14 cells, 7.0s
+- `chapters/ch11/1.click-through-rate-judgments.ipynb` ran 17/17 cells, 16.5s
+- `chapters/ch11/2.sdbn-judgments-to-overcome-position-bias.ipynb` ran 11/11 cells, 9.7s
+- `chapters/ch11/3.SDBN-Confidence-Bias.ipynb` ran 16/16 cells, 13.4s
+- `chapters/ch11/4.train-upload-search-ltr.ipynb` ran 19/19 cells, 68.1s
+- `chapters/ch12/0.setup.ipynb` ran 6/6 cells, 4.7s
+- `chapters/ch12/1.ab-testing-to-active-learning.ipynb` ran 37/37 cells, 3339.2s
+- `chapters/ch13/1.setting-up-the-outdoors-dataset.ipynb` ran 8/8 cells, 164.0s
+- `chapters/ch13/2.introduction-to-transformers.ipynb` ran 5/5 cells, 35.0s
+- `chapters/ch13/3.natural-language-autocomplete.ipynb` ran 30/30 cells, 349.3s
+- `chapters/ch14/1.question-answering-visualizer.ipynb` ran 10/10 cells, 48.8s
+- `chapters/ch14/2.question-answering-data-preparation.ipynb` ran 11/11 cells, 911.1s
+- `chapters/ch15/1.llm-exploration.ipynb` ran 17/17 cells, 14.4s
+- `chapters/ch15/2.multimodal-and-hybrid-search.ipynb` ran 20/20 cells, 1893.2s
+- `chapters/ch15/a.generate-movie-embeddings.ipynb` ran 5/5 cells, 15.4s
+- `chapters/welcome.ipynb` ran 1/2 cells, 2.2s
