@@ -1,5 +1,6 @@
 ipykernel==7.1.0
 git+https://github.com/softwaredoug/cheat-at-search.git@7a4ee91e8e711fa49f15ee5835e0378fc26a0f4b
+typesafe-sdk>=0.7.4,<1.0.0
 #sentence-transformers==5.1.2
 
 #evals / LLMs as Judges
